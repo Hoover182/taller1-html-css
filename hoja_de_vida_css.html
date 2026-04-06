@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja de Vida - Hoover Santiago Segura</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e8eaf0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .cv {
+      display: flex;
+      width: 900px;
+      min-height: 600px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+
+    /* ===== COLUMNA IZQUIERDA ===== */
+    .izquierda {
+      width: 280px;
+      background-color: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Foto */
+    .foto-contenedor {
+      background-color: #16213e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+    }
+
+    .foto-contenedor img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid #1a73e8;
+      object-fit: cover;
+    }
+
+    /* Secciones izquierda */
+    .seccion-izq {
+      padding: 20px;
+      border-bottom: 1px solid #2a2a4e;
+    }
+
+    .seccion-izq:last-child {
+      border-bottom: none;
+    }
+
+    .seccion-izq h3 {
+      color: #1a73e8;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1a73e8;
+    }
+
+    .seccion-izq p {
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .seccion-izq .label {
+      color: #aaaaaa;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
+
+    /* Habilidades */
+    .habilidad {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .habilidad span {
+      color: #ffffff;
+      font-size: 13px;
+      min-width: 60px;
+    }
+
+    .barra-fondo {
+      flex: 1;
+      height: 6px;
+      background-color: #2a2a4e;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .barra-relleno {
+      height: 100%;
+      background-color: #1a73e8;
+      border-radius: 4px;
+    }
+
+    /* Idiomas */
+    .idioma {
+      color: #ffffff;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .idioma span {
+      color: #1a73e8;
+      font-weight: 600;
+    }
+
+    /* ===== COLUMNA DERECHA ===== */
+    .derecha {
+      flex: 1;
+      background-color: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado nombre */
+    .nombre-contenedor {
+      background-color: #ffffff;
+      padding: 28px 30px;
+      border-bottom: 3px solid #1a73e8;
+    }
+
+    .nombre-contenedor h1 {
+      font-size: 24px;
+      color: #1a1a2e;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nombre-contenedor h2 {
+      font-size: 14px;
+      color: #1a73e8;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .nombre-contenedor p {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Secciones derecha */
+    .seccion-der {
+      padding: 22px 30px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .seccion-der:last-child {
+      border-bottom: none;
+    }
+
+    .seccion-der h3 {
+      font-size: 13px;
+      color: #1a73e8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seccion-der h3::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #1a73e8;
+      border-radius: 50%;
+    }
+
+    .seccion-der p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* Experiencia y formación */
+    .item {
+      margin-bottom: 16px;
+    }
+
+    .item h4 {
+      font-size: 14px;
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+
+    .item .institucion {
+      font-size: 13px;
+      color: #1a73e8;
+      font-weight: 600;
+    }
+
+    .item .fecha {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .item p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Lista de funciones */
+    .lista-funciones {
+      list-style: none;
+      padding: 0;
+    }
+
+    .lista-funciones li {
+      font-size: 13px;
+      color: #555;
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .lista-funciones li::before {
+      content: '●';
+      color: #1a73e8;
+      position: absolute;
+      left: 0;
+      font-size: 10px;
+      top: 6px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .cv {
+        flex-direction: column;
+        width: 100%;
+      }
+      .izquierda {
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cv">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="izquierda">
+
+      <!-- FOTO -->
+      <div class="foto-contenedor">
+        <img src="foto.png" alt="Hoover Santiago Segura">
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="seccion-izq">
+        <h3>Contacto</h3>
+
+        <p class="label">Teléfono</p>
+        <p>321 488 7654</p>
+
+        <p class="label">Correo</p>
+        <p>hooversantiagosegura123@gmail.com</p>
+
+        <p class="label">Identificación</p>
+        <p>C.C. 1070590685</p>
+
+        <p class="label">Ciudad</p>
+        <p>Girardot, Colombia</p>
+      </div>
+
+      <!-- HABILIDADES -->
+      <div class="seccion-izq">
+        <h3>Habilidades</h3>
+
+        <div class="habilidad">
+          <span>HTML</span>
+          <div class="barra-fondo">
+            <div class="barra-relleno" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="habilidad">
+          <span>Python</span>
+          <div class="barra-fondo">
+            <div class="barra-relleno" style="width: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="habilidad">
+          <span>Git</span>
+          <div class="barra-fondo">
+            <div class="barra-relleno" style="width: 60%;"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- IDIOMAS -->
+      <div class="seccion-izq">
+        <h3>Idiomas</h3>
+        <p class="idioma">Español — <span>Nativo</span></p>
+      </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA -->
+    <div class="derecha">
+
+      <!-- NOMBRE -->
+      <div class="nombre-contenedor">
+        <h1>HOOVER SANTIAGO SEGURA</h1>
+        <h2>INGENIERÍA DE SOFTWARE</h2>
+        <p>Universidad de Cundinamarca</p>
+      </div>
+
+      <!-- PERFIL -->
+      <div class="seccion-der">
+        <h3>Perfil Profesional</h3>
+        <p>
+          Estudiante de Ingeniería de Software con enfoque en el desarrollo
+          de aplicaciones móviles y web. Con iniciativa propia para aprender
+          nuevas tecnologías y mejorar continuamente en la creación de
+          soluciones digitales innovadoras y funcionales.
+        </p>
+      </div>
+
+      <!-- EXPERIENCIA -->
+      <div class="seccion-der">
+        <h3>Experiencia Laboral</h3>
+        <p style="color: #aaa; font-style: italic;">Sin experiencia laboral registrada actualmente.</p>
+      </div>
+
+      <!-- FORMACION -->
+      <div class="seccion-der">
+        <h3>Formación Académica</h3>
+
+        <div class="item">
+          <h4>Ingeniería de Software</h4>
+          <p class="institucion">Universidad de Cundinamarca</p>
+          <p class="fecha">En curso</p>
+        </div>
+
+        <div class="item">
+          <h4>Bachiller Académico</h4>
+          <p class="institucion">Francisco Henrique Manzanera</p>
+          <p class="fecha">Graduado</p>
+        </div>
+
+      </div>
+
+      <!-- FUNCIONES -->
+      <div class="seccion-der">
+        <h3>Funciones y Habilidades</h3>
+        <ul class="lista-funciones">
+          <li>Diseño y desarrollo de páginas web con HTML.</li>
+          <li>Programación orientada a la solución de problemas con Python.</li>
+          <li>Creación y prototipado de aplicaciones móviles y web.</li>
+          <li>Aprendizaje continuo de nuevas tecnologías de desarrollo.</li>
+          <li>Control de versiones con Git y GitHub.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
